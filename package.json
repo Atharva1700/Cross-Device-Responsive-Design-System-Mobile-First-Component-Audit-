@@ -1,0 +1,31 @@
+{
+  "name": "cross-device-responsive-design-system",
+  "version": "1.0.0",
+  "description": "Mobile-first component audit and rebuild of common dashboard UI patterns using CSS Container Queries, with Playwright visual regression coverage across 5 breakpoints.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots",
+    "lint": "eslint src --ext .ts,.tsx"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "bootstrap": "^5.3.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.46.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0",
+    "vitest": "^2.0.5",
+    "eslint": "^8.57.0"
+  }
+}

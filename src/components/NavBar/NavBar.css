@@ -1,0 +1,90 @@
+/*
+  NavBar — container query breakpoints:
+
+    < 768px    hamburger visible, .nb-links becomes a slide-down drawer
+               gated by data-open
+    >= 768px   hamburger hidden, .nb-links inline horizontal row
+*/
+
+.nb-container {
+  container-type: inline-size;
+  container-name: nav-bar;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.nb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  position: relative;
+}
+
+.nb-brand {
+  font-weight: 700;
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+}
+
+.nb-hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-2);
+}
+.nb-hamburger span {
+  width: 20px;
+  height: 2px;
+  background: var(--color-text);
+  display: block;
+}
+
+.nb-links {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  z-index: 20;
+}
+.nb-links[data-open="true"] {
+  display: flex;
+}
+
+.nb-link {
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text);
+  text-decoration: none;
+  border-top: 1px solid var(--color-border);
+}
+.nb-link:first-child {
+  border-top: none;
+}
+
+/* --- Container query: md (768px) — inline nav, no hamburger --- */
+@container nav-bar (min-width: 768px) {
+  .nb-hamburger {
+    display: none;
+  }
+  .nb-links {
+    display: flex !important;
+    flex-direction: row;
+    position: static;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    gap: var(--space-5);
+  }
+  .nb-link {
+    border-top: none;
+    padding: var(--space-2) 0;
+  }
+}

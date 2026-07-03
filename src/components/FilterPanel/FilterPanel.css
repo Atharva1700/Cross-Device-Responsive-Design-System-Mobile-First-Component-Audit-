@@ -1,0 +1,66 @@
+/*
+  FilterPanel — container query breakpoints:
+
+    < 480px      accordion: toggle button visible, body collapses
+                 unless data-open="true"
+    480–1023px   toggle hidden, body always visible, 2-column filter grid
+    >= 1024px    toggle hidden, body always visible, 4-column filter grid
+*/
+
+.fp-container {
+  container-type: inline-size;
+  container-name: filter-panel;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: var(--space-3);
+}
+
+.fp-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  border: none;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text);
+  padding: var(--space-2) var(--space-1);
+  cursor: pointer;
+}
+
+.fp-chevron {
+  transition: transform 0.15s ease;
+}
+.fp-chevron[data-open="true"] {
+  transform: rotate(180deg);
+}
+
+.fp-body {
+  display: none;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+}
+.fp-body[data-open="true"] {
+  display: grid;
+}
+
+/* --- Container query: sm (480px) — always show, 2-col grid, hide toggle --- */
+@container filter-panel (min-width: 480px) {
+  .fp-toggle {
+    display: none;
+  }
+  .fp-body {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- Container query: lg (1024px) — 4-col grid --- */
+@container filter-panel (min-width: 1024px) {
+  .fp-body {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
